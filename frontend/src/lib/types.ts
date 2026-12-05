@@ -83,3 +83,29 @@ export type HistoryEntry = {
 export type TransferDetail = Transfer & { history: HistoryEntry[] };
 
 export type DriverOption = { id: number; name: string };
+
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+  centerId: number | null;
+  active: boolean;
+  createdAt: string;
+};
+
+export type CreateUserBody = {
+  name: string;
+  email: string;
+  role: Role;
+  centerId: number | null;
+  password: string;
+};
+
+export type UpdateUserBody = {
+  name?: string;
+  role?: Role;
+  centerId?: number | null;
+  active?: boolean;
+  password?: string;
+};
