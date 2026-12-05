@@ -20,12 +20,17 @@ export default function Layout() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-6">
             <span className="text-lg font-semibold">Tow Transfer</span>
-            <nav className="flex gap-1">
-              <NavLink to="/transfers" className={linkClass}>
-                Traslados
-              </NavLink>
-            </nav>
           </div>
+          <nav className="flex gap-1">
+            <NavLink to="/transfers" className={linkClass}>
+              {user.role === "REQUESTER" ? "Mis traslados" : "Traslados"}
+            </NavLink>
+            {user.role === "ADMIN" && (
+              <NavLink to="/users" className={linkClass}>
+                Usuarios
+              </NavLink>
+            )}
+          </nav>
           <div className="flex items-center gap-3 text-sm">
             <NavLink to="/account" className={linkClass}>
               {user.name} ·{" "}

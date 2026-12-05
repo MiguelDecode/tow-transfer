@@ -7,6 +7,10 @@ import NewTransferPage from "./pages/NewTransferPage";
 import AccountPage from "./pages/AccountPage";
 import EditTransferPage from "./pages/EditTransferPage";
 import TransferDetailPage from "./pages/TransferDetailPage";
+import RequireRole from "./components/RequireRole";
+import EditUserPage from "./pages/EditUserPage";
+import NewUserPage from "./pages/NewUserPage";
+import UsersPage from "./pages/UsersPage";
 
 export default function App() {
   return (
@@ -20,6 +24,11 @@ export default function App() {
           <Route path="/transfers/:id" element={<TransferDetailPage />} />
           <Route path="/transfers/:id/edit" element={<EditTransferPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route element={<RequireRole roles={["ADMIN"]} />}>
+            <Route path="/users" element={<UsersPage />} />
+            <Route path="/users/new" element={<NewUserPage />} />
+            <Route path="/users/:id/edit" element={<EditUserPage />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
