@@ -26,9 +26,14 @@ export default function Layout() {
               {user.role === "REQUESTER" ? "Mis traslados" : "Traslados"}
             </NavLink>
             {user.role === "ADMIN" && (
-              <NavLink to="/users" className={linkClass}>
-                Usuarios
-              </NavLink>
+              <>
+                <NavLink to="/users" className={linkClass}>
+                  Usuarios
+                </NavLink>
+                <NavLink to="/centers" className={linkClass}>
+                  Centros
+                </NavLink>
+              </>
             )}
           </nav>
           <div className="flex items-center gap-3 text-sm">

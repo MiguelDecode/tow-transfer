@@ -11,6 +11,9 @@ import RequireRole from "./components/RequireRole";
 import EditUserPage from "./pages/EditUserPage";
 import NewUserPage from "./pages/NewUserPage";
 import UsersPage from "./pages/UsersPage";
+import CentersPage from "./pages/CentersPage";
+import EditCenterPage from "./pages/EditCenterPage";
+import NewCenterPage from "./pages/NewCenterPage";
 
 export default function App() {
   return (
@@ -28,6 +31,9 @@ export default function App() {
             <Route path="/users" element={<UsersPage />} />
             <Route path="/users/new" element={<NewUserPage />} />
             <Route path="/users/:id/edit" element={<EditUserPage />} />
+            <Route path="/centers" element={<CentersPage />} />
+            <Route path="/centers/new" element={<NewCenterPage />} />
+            <Route path="/centers/:id/edit" element={<EditCenterPage />} />
           </Route>
         </Route>
       </Route>

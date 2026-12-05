@@ -109,3 +109,14 @@ export type UpdateUserBody = {
   active?: boolean;
   password?: string;
 };
+
+export type CreateCenterBody = {
+  name: string;
+  address: string | null;
+};
+
+export type UpdateCenterBody = {
+  name?: string;
+  address?: string | null;
+  active?: boolean;
+};
