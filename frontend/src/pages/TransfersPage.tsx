@@ -7,6 +7,7 @@ import { useDrivers } from "../hooks/useDrivers";
 import { useTransfers } from "../hooks/useTransfers";
 import { statusLabels, urgencyLabels } from "../lib/labels";
 import type { TransferStatus, Urgency } from "../lib/types";
+import QueryStatus from "../components/QueryStatus";
 
 const PAGE_SIZE = 10;
 const statuses = Object.keys(statusLabels) as TransferStatus[];
@@ -71,7 +72,7 @@ export default function TransfersPage() {
 
   const centers = useCenters();
   const drivers = useDrivers(isStaff);
-  const { data, isPending, isError, isFetching } = useTransfers({
+  const transfers = useTransfers({
     status,
     urgency,
     centerId,
@@ -80,6 +81,8 @@ export default function TransfersPage() {
     page,
     pageSize: PAGE_SIZE,
   });
+
+  const { data, isPending, isFetching } = transfers;
 
   function updateParams(changes: Record<string, string | null>) {
     const next = new URLSearchParams(searchParams);
@@ -228,16 +231,11 @@ export default function TransfersPage() {
         )}
       </div>
 
-      {isPending && <p className="text-slate-600">Cargando traslados…</p>}
-
-      {isError && (
-        <p
-          role="alert"
-          className="rounded bg-red-50 px-3 py-2 text-sm text-red-800"
-        >
-          No se pudieron cargar los traslados. Inténtalo de nuevo.
-        </p>
-      )}
+      <QueryStatus
+        query={transfers}
+        loadingText="Cargando traslados…"
+        errorText="No se pudieron cargar los traslados."
+      />
 
       {data && data.items.length === 0 && (
         <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-center text-slate-600">

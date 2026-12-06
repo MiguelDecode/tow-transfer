@@ -4,6 +4,7 @@ import { useCenters } from "../hooks/useCenters";
 import { useUpdateUser, useUsers } from "../hooks/useUsers";
 import { roleLabels } from "../lib/labels";
 import type { User } from "../lib/types";
+import QueryStatus from "../components/QueryStatus";
 
 const headerClass = "px-4 py-3 font-medium";
 const actionClass = "rounded border px-3 py-1.5 text-sm disabled:opacity-60";
@@ -39,17 +40,14 @@ export default function UsersPage() {
         </Link>
       </div>
 
-      {users.isPending && (
-        <p className="mt-4 text-slate-600">Cargando usuarios…</p>
-      )}
-      {users.isError && (
-        <p
-          role="alert"
-          className="mt-4 rounded bg-red-50 px-3 py-2 text-sm text-red-800"
-        >
-          No se pudieron cargar los usuarios. Inténtalo de nuevo.
-        </p>
-      )}
+      <div className="mt-4">
+        <QueryStatus
+          query={users}
+          loadingText="Cargando usuarios…"
+          errorText="No se pudieron cargar los usuarios."
+        />
+      </div>
+
       {update.isError && (
         <p
           role="alert"

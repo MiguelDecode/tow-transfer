@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useAllCenters, useUpdateCenter } from "../hooks/useCenters";
 import type { Center } from "../lib/types";
+import QueryStatus from "../components/QueryStatus";
 
 const headerClass = "px-4 py-3 font-medium";
 const actionClass = "rounded border px-3 py-1.5 text-sm disabled:opacity-60";
@@ -30,17 +31,14 @@ export default function CentersPage() {
         </Link>
       </div>
 
-      {centers.isPending && (
-        <p className="mt-4 text-slate-600">Cargando centros…</p>
-      )}
-      {centers.isError && (
-        <p
-          role="alert"
-          className="mt-4 rounded bg-red-50 px-3 py-2 text-sm text-red-800"
-        >
-          No se pudieron cargar los centros. Inténtalo de nuevo.
-        </p>
-      )}
+      <div className="mt-4">
+        <QueryStatus
+          query={centers}
+          loadingText="Cargando centros…"
+          errorText="No se pudieron cargar los centros."
+        />
+      </div>
+
       {update.isError && (
         <p
           role="alert"

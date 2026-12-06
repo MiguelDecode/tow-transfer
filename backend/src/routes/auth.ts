@@ -9,6 +9,7 @@ import {
   SESSION_HOURS,
   createSessionToken,
 } from "../lib/auth.js";
+import { loginRateLimit } from "../middleware/rateLimit.js";
 
 export const authRouter = Router();
 
@@ -26,7 +27,7 @@ const cookieOptions = {
   sameSite: "lax",
 } as const;
 
-authRouter.post("/login", async (req, res) => {
+authRouter.post("/login", loginRateLimit, async (req, res) => {
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid email or password format" });

@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router";
 import DriverTransferCard from "../components/DriverTransferCard";
 import { useMe } from "../hooks/useAuth";
 import { useTransfers } from "../hooks/useTransfers";
+import QueryStatus from "../components/QueryStatus";
 
 const MAX_ITEMS = 50;
 
@@ -104,18 +105,11 @@ export default function DriverTransfersPage() {
       )}
 
       <div className="mt-4 space-y-3">
-        {query.isPending && (
-          <p className="text-slate-600">Cargando traslados…</p>
-        )}
-
-        {query.isError && (
-          <p
-            role="alert"
-            className="rounded bg-red-50 px-3 py-2 text-sm text-red-800"
-          >
-            No se pudieron cargar los traslados. Inténtalo de nuevo.
-          </p>
-        )}
+        <QueryStatus
+          query={query}
+          loadingText="Cargando traslados…"
+          errorText="No se pudieron cargar los traslados."
+        />
 
         {data && data.items.length === 0 && (
           <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-center text-slate-600">

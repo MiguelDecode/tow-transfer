@@ -27,10 +27,14 @@ export default function LoginPage() {
 
   let serverError: string | null = null;
   if (login.error) {
-    serverError =
-      login.error instanceof ApiError && login.error.status === 401
-        ? "Email o contraseña incorrectos"
-        : "No se pudo iniciar sesión. Inténtalo de nuevo.";
+    if (login.error instanceof ApiError && login.error.status === 401) {
+      serverError = "Email o contraseña incorrectos";
+    } else if (login.error instanceof ApiError && login.error.status === 429) {
+      serverError =
+        "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.";
+    } else {
+      serverError = "No se pudo iniciar sesión. Inténtalo de nuevo.";
+    }
   }
 
   return (
