@@ -4,7 +4,7 @@ _Gestión de traslados en grúa entre centros._
 
 Aplicación web interna para gestionar las solicitudes de traslado de vehículos entre los distintos centros de trabajo de un grupo de concesionarios. Sustituye el flujo actual (correo electrónico + Excel) por un sistema con roles, estados e historial.
 
-> **Estado del proyecto:** en planificación (Paso 11 de 16).
+> **Estado del proyecto:** en planificación (Paso 12 de 16).
 > Proyecto de estudio / portfolio, con posibilidad de uso real en la empresa.
 
 ---
@@ -158,8 +158,8 @@ Datos de prueba (solo desarrollo): usuarios `admin@example.com`, `manager@exampl
 | 8   | Autenticación y roles, gestión de usuarios y API de traslados | ✅ Completado |
 | 9   | Pantallas del solicitante                                     | ✅ Completado |
 | 10  | Pantallas del administrador y gestor                          | ✅ Completado |
-| 11  | Pantallas del gruista                                         | 🔄 En curso   |
-| 12  | Validaciones, errores y estados de carga                      | ⏳            |
+| 11  | Pantallas del gruista                                         | ✅ Completado |
+| 12  | Validaciones, errores y estados de carga                      | 🔄 En curso   |
 | 13  | Pruebas                                                       | ⏳            |
 | 14  | Despliegue                                                    | ⏳            |
 | 15  | Documentación final                                           | ⏳            |
@@ -211,6 +211,9 @@ Datos de prueba (solo desarrollo): usuarios `admin@example.com`, `manager@exampl
 | Tras cualquier acción, haya ido bien o mal, se recargan los traslados                                                                                                                                                                               | Mostrar siempre el estado real si alguien más lo cambió a la vez                                                                 |
 | Usuarios en páginas separadas (lista, nuevo, editar); cada admin gestiona su propia contraseña desde «Mi cuenta» y no puede editarse ni desactivarse en la lista                                                                                    | Coherencia con el resto de pantallas y evitar que un admin se quede sin acceso                                                   |
 | La vista del gruista es una lista de tarjetas pensada para el móvil, con pestañas «Disponibles» (ordenadas por urgencia) y «Mis traslados» (ordenadas por fecha asignada)                                                                           | Los gruistas trabajan sobre todo desde el móvil y necesitan acciones de un toque                                                 |
+| Cabeceras de seguridad con Helmet, límite de intentos fallidos de inicio de sesión (20 cada 15 minutos por IP) y respuestas de error siempre en JSON                                                                                                | Endurecer el backend antes del despliegue                                                                                        |
+| Si una petición devuelve 401 (sesión caducada), la aplicación vuelve sola al login; un error inesperado de pantalla muestra un aviso con botón de recarga                                                                                           | Que nunca se quede la pantalla en blanco o bloqueada                                                                             |
+| Componente común para los estados de carga y error de las listas, con botón «Reintentar»                                                                                                                                                            | Coherencia en toda la aplicación                                                                                                 |
 | Backend propio en lugar de servicio gestionado                                                                                                                                                                                                      | Objetivo de aprendizaje                                                                                                          |
 | Docker para el despliegue                                                                                                                                                                                                                           | Facilitar el paso posterior a un servidor de la empresa                                                                          |
 | Stack: React + TS, Node/Express, PostgreSQL + Prisma, JWT, Zod                                                                                                                                                                                      | Encaja con el objetivo de aprender backend, con tipado de extremo a extremo                                                      |
