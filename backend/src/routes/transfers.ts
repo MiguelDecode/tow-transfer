@@ -62,12 +62,18 @@ const createTransferSchema = z
     path: ["destinationCenterId"],
   });
 
+const statusListSchema = z
+  .string()
+  .transform((value) => value.split(","))
+  .pipe(z.array(z.enum(STATUSES)).min(1));
+
 const listQuerySchema = z.object({
-  status: z.enum(STATUSES).optional(),
+  status: statusListSchema.optional(),
   urgency: z.enum(URGENCIES).optional(),
   centerId: z.coerce.number().int().positive().optional(),
   driverId: z.coerce.number().int().positive().optional(),
   q: z.string().trim().min(1).max(50).optional(),
+  sort: z.enum(["created", "urgency", "scheduled"]).default("created"),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
 });
@@ -147,12 +153,12 @@ transfersRouter.get("/", async (req, res) => {
       .json({ error: "Invalid query", details: z.flattenError(parsed.error) });
     return;
   }
-  const { status, urgency, centerId, driverId, q, page, pageSize } =
+  const { status, urgency, centerId, driverId, q, sort, page, pageSize } =
     parsed.data;
 
   // The role-based filter always applies, whatever the user asks for.
   const clauses: Prisma.TransferWhereInput[] = [transferVisibilityFilter(user)];
-  if (status) clauses.push({ status });
+  if (status) clauses.push({ status: { in: status } });
   if (urgency) clauses.push({ urgency });
   if (driverId) clauses.push({ driverId });
   if (centerId) {
@@ -173,12 +179,19 @@ transfersRouter.get("/", async (req, res) => {
   }
   const where: Prisma.TransferWhereInput = { AND: clauses };
 
+  const orderBy: Prisma.TransferOrderByWithRelationInput[] =
+    sort === "urgency"
+      ? [{ urgency: "desc" }, { requestedAt: "asc" }, { id: "asc" }]
+      : sort === "scheduled"
+        ? [{ scheduledAt: { sort: "asc", nulls: "last" } }, { id: "asc" }]
+        : [{ createdAt: "desc" }, { id: "desc" }];
+
   const [total, transfers] = await Promise.all([
     prisma.transfer.count({ where }),
     prisma.transfer.findMany({
       where,
       include: transferInclude,
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      orderBy,
       skip: (page - 1) * pageSize,
       take: pageSize,
     }),

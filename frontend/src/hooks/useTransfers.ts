@@ -16,15 +16,20 @@ import type {
 
 export type TransferFilters = {
   status?: TransferStatus;
+  statuses?: TransferStatus[];
   urgency?: Urgency;
   centerId?: number;
   driverId?: number;
   q?: string;
+  sort?: "created" | "urgency" | "scheduled";
   page: number;
   pageSize: number;
 };
 
-export function useTransfers(filters: TransferFilters) {
+export function useTransfers(
+  filters: TransferFilters,
+  options: { enabled?: boolean } = {},
+) {
   return useQuery({
     queryKey: ["transfers", filters],
     queryFn: () => {
@@ -32,14 +37,20 @@ export function useTransfers(filters: TransferFilters) {
         page: String(filters.page),
         pageSize: String(filters.pageSize),
       });
-      if (filters.status) params.set("status", filters.status);
+      if (filters.statuses && filters.statuses.length > 0) {
+        params.set("status", filters.statuses.join(","));
+      } else if (filters.status) {
+        params.set("status", filters.status);
+      }
       if (filters.urgency) params.set("urgency", filters.urgency);
       if (filters.centerId) params.set("centerId", String(filters.centerId));
       if (filters.driverId) params.set("driverId", String(filters.driverId));
       if (filters.q) params.set("q", filters.q);
+      if (filters.sort) params.set("sort", filters.sort);
       return api<Paginated<Transfer>>(`/transfers?${params.toString()}`);
     },
     placeholderData: keepPreviousData,
+    enabled: options.enabled ?? true,
   });
 }
 
