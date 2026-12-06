@@ -10,7 +10,7 @@ import {
 } from "../hooks/useTransfers";
 import { actionErrorMessage } from "../lib/errors";
 import { toDateTimeLocal } from "../lib/transferForm";
-import type { TransferDetail } from "../lib/types";
+import type { Transfer, TransferDetail } from "../lib/types";
 import FormField from "./FormField";
 
 const inputClass =
@@ -46,7 +46,7 @@ function ErrorNote({ error }: { error: unknown }) {
 }
 
 // A driver takes the transfer, or a manager/admin assigns (or reassigns) a driver.
-function AssignPanel({ transfer }: { transfer: TransferDetail }) {
+export function AssignPanel({ transfer }: { transfer: Transfer }) {
   const selfAssign = transfer.allowedActions.selfAssign;
   const needsDriver = !selfAssign;
   const drivers = useDrivers(needsDriver);

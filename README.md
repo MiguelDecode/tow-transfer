@@ -4,7 +4,7 @@ _Gestión de traslados en grúa entre centros._
 
 Aplicación web interna para gestionar las solicitudes de traslado de vehículos entre los distintos centros de trabajo de un grupo de concesionarios. Sustituye el flujo actual (correo electrónico + Excel) por un sistema con roles, estados e historial.
 
-> **Estado del proyecto:** en planificación (Paso 10 de 16).
+> **Estado del proyecto:** en planificación (Paso 11 de 16).
 > Proyecto de estudio / portfolio, con posibilidad de uso real en la empresa.
 
 ---
@@ -146,24 +146,24 @@ Datos de prueba (solo desarrollo): usuarios `admin@example.com`, `manager@exampl
 
 ## 8. Registro de pasos
 
-| Nº  | Paso                                                          | Estado                                           |
-| --- | ------------------------------------------------------------- | ------------------------------------------------ |
-| 1   | Definir requisitos y alcance del MVP                          | ✅ Completado                                    |
-| 2   | Definir roles, permisos y estados                             | ✅ Completado                                    |
-| 3   | Elegir stack tecnológico                                      | ✅ Completado                                    |
-| 4   | Diseñar modelo de datos                                       | ✅ Completado                                    |
-| 5   | Bocetar pantallas                                             | ✅ Completado                                    |
-| 6   | Preparar entorno (Node, Git, Vite + React + TS)               | ✅ Completado                                    |
-| 7   | Configurar backend y base de datos                            | ✅ Completado                                    |
-| 8   | Autenticación y roles, gestión de usuarios y API de traslados | ✅ Completado                                    |
-| 9   | Pantallas del solicitante                                     | ✅ Completado                                    |
-| 10  | Pantallas del administrador y gestor                          | 🔄 En curso (10.1 hecho; 10.2 a 10.4 pendientes) |
-| 11  | Pantallas del gruista                                         | ⏳                                               |
-| 12  | Validaciones, errores y estados de carga                      | ⏳                                               |
-| 13  | Pruebas                                                       | ⏳                                               |
-| 14  | Despliegue                                                    | ⏳                                               |
-| 15  | Documentación final                                           | ⏳                                               |
-| 16  | Feedback y versión 2                                          | ⏳                                               |
+| Nº  | Paso                                                          | Estado        |
+| --- | ------------------------------------------------------------- | ------------- |
+| 1   | Definir requisitos y alcance del MVP                          | ✅ Completado |
+| 2   | Definir roles, permisos y estados                             | ✅ Completado |
+| 3   | Elegir stack tecnológico                                      | ✅ Completado |
+| 4   | Diseñar modelo de datos                                       | ✅ Completado |
+| 5   | Bocetar pantallas                                             | ✅ Completado |
+| 6   | Preparar entorno (Node, Git, Vite + React + TS)               | ✅ Completado |
+| 7   | Configurar backend y base de datos                            | ✅ Completado |
+| 8   | Autenticación y roles, gestión de usuarios y API de traslados | ✅ Completado |
+| 9   | Pantallas del solicitante                                     | ✅ Completado |
+| 10  | Pantallas del administrador y gestor                          | ✅ Completado |
+| 11  | Pantallas del gruista                                         | 🔄 En curso   |
+| 12  | Validaciones, errores y estados de carga                      | ⏳            |
+| 13  | Pruebas                                                       | ⏳            |
+| 14  | Despliegue                                                    | ⏳            |
+| 15  | Documentación final                                           | ⏳            |
+| 16  | Feedback y versión 2                                          | ⏳            |
 
 ## 9. Decisiones tomadas
 
@@ -209,6 +209,8 @@ Datos de prueba (solo desarrollo): usuarios `admin@example.com`, `manager@exampl
 | Un único formulario de traslado para crear y editar, con su esquema de validación en `lib/transferForm.ts`                                                                                                                                          | Evitar duplicar campos y reglas                                                                                                  |
 | Las acciones del detalle de un traslado (asignar, reprogramar, liberar, iniciar, entregar, cancelar) se muestran según `allowedActions`, para todos los roles                                                                                       | Un único panel de acciones para gestor, admin y gruista, sin repetir reglas de permisos en el frontend                           |
 | Tras cualquier acción, haya ido bien o mal, se recargan los traslados                                                                                                                                                                               | Mostrar siempre el estado real si alguien más lo cambió a la vez                                                                 |
+| Usuarios en páginas separadas (lista, nuevo, editar); cada admin gestiona su propia contraseña desde «Mi cuenta» y no puede editarse ni desactivarse en la lista                                                                                    | Coherencia con el resto de pantallas y evitar que un admin se quede sin acceso                                                   |
+| La vista del gruista es una lista de tarjetas pensada para el móvil, con pestañas «Disponibles» (ordenadas por urgencia) y «Mis traslados» (ordenadas por fecha asignada)                                                                           | Los gruistas trabajan sobre todo desde el móvil y necesitan acciones de un toque                                                 |
 | Backend propio en lugar de servicio gestionado                                                                                                                                                                                                      | Objetivo de aprendizaje                                                                                                          |
 | Docker para el despliegue                                                                                                                                                                                                                           | Facilitar el paso posterior a un servidor de la empresa                                                                          |
 | Stack: React + TS, Node/Express, PostgreSQL + Prisma, JWT, Zod                                                                                                                                                                                      | Encaja con el objetivo de aprender backend, con tipado de extremo a extremo                                                      |
@@ -235,23 +237,23 @@ git branch -d feat/nombre-de-la-rama
 
 Todas las rutas, salvo el login y `health`, requieren sesión (cookie `httpOnly`).
 
-| Ruta                                                            | Quién                           | Descripción                                                                                                            |
-| --------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/health`                                               | Público                         | Comprobación de estado                                                                                                 |
-| `POST /api/auth/login`, `POST /api/auth/logout`                 | Público / sesión                | Inicio y cierre de sesión                                                                                              |
-| `GET /api/auth/me`                                              | Sesión                          | Usuario actual                                                                                                         |
-| `POST /api/auth/change-password`                                | Sesión                          | Cambio de contraseña propia                                                                                            |
-| `GET /api/centers`                                              | Sesión                          | Centros activos (el admin puede añadir `?includeInactive=true`)                                                        |
-| `POST /api/centers`, `PATCH /api/centers/:id`                   | Admin                           | Alta y edición de centros                                                                                              |
-| `GET /api/drivers`                                              | Admin, gestor                   | Gruistas activos (para asignar y filtrar)                                                                              |
-| `GET /api/users`, `POST /api/users`, `PATCH /api/users/:id`     | Admin                           | Gestión de usuarios (alta, edición, desactivación y contraseña)                                                        |
-| `POST /api/transfers`                                           | Solicitante, gestor, admin      | Crear traslado                                                                                                         |
-| `GET /api/transfers`                                            | Sesión                          | Listado según el rol, con filtros (`status`, `urgency`, `centerId`, `driverId`, `q`) y paginación (`page`, `pageSize`) |
-| `GET /api/transfers/:id`                                        | Sesión                          | Detalle con historial                                                                                                  |
-| `PATCH /api/transfers/:id`                                      | Según permisos                  | Editar datos                                                                                                           |
-| `POST /api/transfers/:id/assign`                                | Gruista, gestor, admin          | Asignar gruista y fecha                                                                                                |
-| `PATCH /api/transfers/:id/schedule`                             | Gruista asignado, gestor, admin | Cambiar la fecha asignada                                                                                              |
-| `POST /api/transfers/:id/release`, `start`, `deliver`, `cancel` | Según permisos                  | Liberar, iniciar, entregar y cancelar                                                                                  |
+| Ruta                                                            | Quién                           | Descripción                                                                                                                                                                                                    |
+| --------------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/health`                                               | Público                         | Comprobación de estado                                                                                                                                                                                         |
+| `POST /api/auth/login`, `POST /api/auth/logout`                 | Público / sesión                | Inicio y cierre de sesión                                                                                                                                                                                      |
+| `GET /api/auth/me`                                              | Sesión                          | Usuario actual                                                                                                                                                                                                 |
+| `POST /api/auth/change-password`                                | Sesión                          | Cambio de contraseña propia                                                                                                                                                                                    |
+| `GET /api/centers`                                              | Sesión                          | Centros activos (el admin puede añadir `?includeInactive=true`)                                                                                                                                                |
+| `POST /api/centers`, `PATCH /api/centers/:id`                   | Admin                           | Alta y edición de centros                                                                                                                                                                                      |
+| `GET /api/drivers`                                              | Admin, gestor                   | Gruistas activos (para asignar y filtrar)                                                                                                                                                                      |
+| `GET /api/users`, `POST /api/users`, `PATCH /api/users/:id`     | Admin                           | Gestión de usuarios (alta, edición, desactivación y contraseña)                                                                                                                                                |
+| `POST /api/transfers`                                           | Solicitante, gestor, admin      | Crear traslado                                                                                                                                                                                                 |
+| `GET /api/transfers`                                            | Sesión                          | Listado según el rol, con filtros (`status`, también varios separados por comas, `urgency`, `centerId`, `driverId`, `q`), orden (`sort`: `created`, `urgency` o `scheduled`) y paginación (`page`, `pageSize`) |
+| `GET /api/transfers/:id`                                        | Sesión                          | Detalle con historial                                                                                                                                                                                          |
+| `PATCH /api/transfers/:id`                                      | Según permisos                  | Editar datos                                                                                                                                                                                                   |
+| `POST /api/transfers/:id/assign`                                | Gruista, gestor, admin          | Asignar gruista y fecha                                                                                                                                                                                        |
+| `PATCH /api/transfers/:id/schedule`                             | Gruista asignado, gestor, admin | Cambiar la fecha asignada                                                                                                                                                                                      |
+| `POST /api/transfers/:id/release`, `start`, `deliver`, `cancel` | Según permisos                  | Liberar, iniciar, entregar y cancelar                                                                                                                                                                          |
 
 Cada traslado devuelto incluye `allowedActions`, con lo que el usuario actual puede hacer sobre él.
 
